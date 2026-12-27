@@ -1,16 +1,11 @@
 ---
 title: Bundle Optimisation
+organisation: Nosto
 publishDate: 2025-03-02 00:00:00
 image: /assets/projects/bundles.png
 img_alt: Iridescent ripples of a bright blue and pink liquid
 description: |
   I effectively reduced bundle sizes by 80% and further optimised future bundles.
-tags:
-  - Optimisation
-  - Front End Development
-  - Webpack
-  - Esbuild
-  - Pipelines
 ---
 
 When reducing bundles, there have been numerous strategies which I have taken.

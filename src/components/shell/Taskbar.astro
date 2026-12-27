@@ -1,0 +1,89 @@
+---
+import type { BrowseGroups, ShellIconName, ShellLink } from '../../data/shell';
+import { shellLinks } from '../../data/shell';
+import { isExternal } from '../../lib/routes';
+import DesktopIcons from './DesktopIcons.astro';
+import ShellIcon from './ShellIcon.astro';
+import StartMenu from './StartMenu.astro';
+import TaskbarClock from './TaskbarClock.astro';
+
+interface Props {
+	pathname: string;
+	windowTitle: string;
+	windowIcon: ShellIconName;
+	browse: BrowseGroups;
+}
+
+const { pathname, windowTitle, windowIcon, browse } = Astro.props;
+
+const quickLaunch: ShellLink[] = [shellLinks.home, shellLinks.blog, shellLinks.github];
+---
+
+<nav class="xp-taskbar" aria-label="Taskbar">
+	<StartMenu pathname={pathname} browse={browse} />
+
+	<nav class="xp-quicklaunch" aria-label="Quick Launch">
+		{
+			quickLaunch.map((link) => {
+				const external = isExternal(link.href);
+				const opensInNewTab = link.external === true;
+
+				return (
+					<a
+						class="xp-quicklaunch-link"
+						href={link.href}
+						aria-label={link.description ?? link.label}
+						title={link.description ?? link.label}
+						target={opensInNewTab ? '_blank' : undefined}
+						rel={opensInNewTab ? 'noreferrer noopener' : undefined}
+						data-external={external ? 'true' : undefined}
+					>
+						<ShellIcon name={link.icon} size="18px" />
+					</a>
+				);
+			})
+		}
+	</nav>
+
+	<div class="xp-task-area" role="group" aria-label="Open windows">
+		<a
+			class="xp-task-button is-active"
+			href={pathname}
+			aria-current="page"
+			aria-controls="xp-window"
+			aria-expanded="true"
+			data-xp-task
+		>
+			<ShellIcon name={windowIcon} size="16px" />
+			<span>{windowTitle}</span>
+		</a>
+	</div>
+
+	<details class="xp-mobile-desktop">
+		<summary class="xp-mobile-desktop-toggle">
+			<ShellIcon name="computer" size="16px" />
+			<span>Desktop</span>
+		</summary>
+		<div class="xp-mobile-desktop-panel">
+			<p class="xp-mobile-desktop-title">Desktop</p>
+			<DesktopIcons pathname={pathname} compact />
+		</div>
+	</details>
+
+	<div class="xp-tray" role="group" aria-label="System tray">
+		<span class="xp-tray-icon" title="Volume" aria-hidden="true">
+			<ShellIcon name="volume" size="15px" />
+		</span>
+		<span class="xp-tray-icon" title="Network" aria-hidden="true">
+			<ShellIcon name="network" size="15px" />
+		</span>
+		<TaskbarClock />
+	</div>
+</nav>
+
+<script>
+	import { initDesktopDrawer } from '../../scripts/desktop-drawer';
+
+	initDesktopDrawer();
+	document.addEventListener('astro:page-load', initDesktopDrawer);
+</script>

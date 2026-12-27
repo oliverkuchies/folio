@@ -1,20 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 
-// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
+// Layout import: provides basic page elements such as <head>, <nav>, and <footer>.
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 // Component Imports
-import CallToAction from '../components/CallToAction.astro';
 import Grid from '../components/Grid.astro';
-import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
-import Pill from '../components/Pill.astro';
 import PostPreview from '../components/PostPreview.astro';
 
-// Page section components
-import ContactCTA from '../components/ContactCTA.astro';
-import Skills from '../components/Skills.astro';
+import { shellLinks, site } from '../data/shell';
+import { pillars } from '../data/profile';
+import { formatDate } from '../lib/format';
 
 const blogPosts = (await getCollection('blog')).sort(
 	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
@@ -24,235 +21,170 @@ const blogPosts = (await getCollection('blog')).sort(
 const projects = (await getCollection('work'))
 	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
 	.slice(0, 4);
-
-const allProjects = Object.values(import.meta.glob('../content/work/*.md', { eager: true }));
-const tags = allProjects.flatMap((post) => post.frontmatter.tags);
-const tagSums = tags.reduce((acc, item) => {
-	if (!acc[item]) {
-		acc[item] = 0;
-	}
-
-	acc[item] = acc[item] +=1;
-
-	return acc;
-}, []);
-
-const tagsSorted = Object.entries(tagSums).sort((a, b) => b[1] - a[1]);
-const tagsSplice = tagsSorted.splice(0, 5).map(tag => tag[0]);
-
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
 ---
 
-<BaseLayout>
-	<div class="stack gap-20">
-		<div class="wrapper stack gap-8 lg:gap-20">
-			<header class="hero">
-				<Hero
-					title="Hello, my name is Oliver Kucharzewski"
-					tagline="I am a Software Engineer who is based in Sydney Australia."
-					align="start"
-				>
-					<div class="roles">
-						{tagsSplice.map(tag => <a href={`/tags/${tag}/`}><Pill><Icon icon="code" size="1.33em" />{tag}</Pill></a>)}
+<BaseLayout windowTitle="Welcome" windowIcon="home" windowStatus="Ready">
+	<main class="xp-page">
+		<header class="xp-page-banner has-aside">
+			<div class="xp-page-banner-inner">
+				<div class="xp-page-banner-copy">
+					<p class="xp-page-eyebrow">Home &middot; oliver.sydney</p>
+					<h1>Hi, I&rsquo;m Oliver.</h1>
+					<p class="xp-page-lede">
+						A senior software engineer based in Sydney. I build fast, resilient web products, from
+						architecture and infrastructure to the interfaces people use every day.
+					</p>
+					<div class="xp-page-actions">
+						<a class="xp-button cta-button" href="/work/">View selected work</a>
+						<a class="xp-button" href="/blog/">Read the blog</a>
+						<a class="xp-button" href={`mailto:${site.email}`}>Get in touch</a>
 					</div>
-				</Hero>
-			</header>
-			<Skills />
-		</div>
+				</div>
 
-		<main class="wrapper stack gap-20">
-			<section class="section with-background with-cta">
-				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Selected Work</h3>
-					<p>Take a look below at some of my featured work for clients from the past few years.</p>
+				<figure class="xp-page-portrait">
+					<img
+						src="/assets/oliver.jpg"
+						alt="Portrait of Oliver Kucharzewski"
+						width="180"
+						height="180"
+					/>
+					<figcaption>Oliver &middot; Sydney, AU</figcaption>
+				</figure>
+			</div>
+
+			<dl class="xp-page-stats">
+				<div>
+					<dt>Experience</dt>
+					<dd>10+ years</dd>
+				</div>
+				<div>
+					<dt>Focus</dt>
+					<dd>End-to-end engineering</dd>
+				</div>
+				<div>
+					<dt>Toolbox</dt>
+					<dd>TypeScript &middot; Node &middot; React &middot; AWS</dd>
+				</div>
+				<div>
+					<dt>Currently</dt>
+					<dd>Building at Leap (Corto)</dd>
+				</div>
+			</dl>
+		</header>
+
+		<div class="xp-page-content">
+			<section class="xp-page-section" aria-labelledby="home-what-i-do">
+				<header class="xp-page-heading">
+					<p class="xp-page-eyebrow">What I do</p>
+					<h2 id="home-what-i-do">From first sketch to production</h2>
+					<p>
+						I like problems that need both a wide view and a close one: the architecture that
+						holds a product together, and the small details that make it feel right.
+					</p>
 				</header>
 
-				<div class="gallery">
-					<Grid>
-						{
-							projects.map((project) => (
-								<li>
-									<PostPreview type='work' post={project} />
-								</li>
-							))
-						}
-					</Grid>
-				</div>
-
-				<div class="cta">
-					<CallToAction href="/work/">
-						View All
-						<Icon icon="arrow-right" size="1.2em" />
-					</CallToAction>
-				</div>
+				<ul class="xp-page-pillars">
+					{
+						pillars.map((pillar) => (
+							<li class="xp-page-pillar">
+								<span class="xp-page-pillar-icon">
+									<Icon icon={pillar.icon} size="1.15rem" />
+								</span>
+								<h3>{pillar.title}</h3>
+								<p>{pillar.description}</p>
+							</li>
+						))
+					}
+				</ul>
 			</section>
-		</main>
 
-		<main class="wrapper stack gap-8">
-			<Hero
-				title="My Posts"
-				tagline="See my most recent posts"
-				align="start"
-			/>
-			<Grid>
-				{
-					blogPosts.map((blogPost) => (
-						<li>
-							<PostPreview type='blog' post={blogPost} />
-						</li>
-					))
-				}
-			</Grid>
-		</main>
+			<section class="xp-page-section" id="selected-work" aria-labelledby="home-selected-work">
+				<header class="xp-page-heading xp-page-heading-row">
+					<div>
+						<p class="xp-page-eyebrow">Selected work</p>
+						<h2 id="home-selected-work">Things I&rsquo;ve shipped</h2>
+						<p>A few projects from the last few years, for clients and teams I&rsquo;ve worked with.</p>
+					</div>
+					<a class="xp-page-more" href="/work/">All projects</a>
+				</header>
 
-		<ContactCTA />
-	</div>
+				<Grid>
+					{
+						projects.map((project) => (
+							<li>
+								<PostPreview type="work" post={project} />
+							</li>
+						))
+					}
+				</Grid>
+			</section>
+
+			<section class="xp-page-section" id="writing" aria-labelledby="home-writing">
+				<header class="xp-page-heading xp-page-heading-row">
+					<div>
+						<p class="xp-page-eyebrow">Writing</p>
+						<h2 id="home-writing">Notes from the field</h2>
+						<p>Things I&rsquo;ve learned while building software, usually the hard way.</p>
+					</div>
+					<a class="xp-page-more" href="/blog/">All posts</a>
+				</header>
+
+				<ul class="xp-page-list">
+					{
+						blogPosts.map((post) => (
+							<li>
+								<a
+									class="xp-page-entry"
+									href={`/blog/${post.id}/`}
+									data-xp-browse
+									data-xp-browse-title={post.data.title}
+								>
+									<time datetime={post.data.publishDate.toISOString()}>
+										{formatDate(post.data.publishDate)}
+									</time>
+									<span>
+										<span class="xp-page-entry-title">{post.data.title}</span>
+										<span class="xp-page-entry-desc">{post.data.description}</span>
+									</span>
+									<span class="xp-page-entry-arrow" aria-hidden="true">
+										&rarr;
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<aside class="xp-page-contact" id="contact" aria-labelledby="home-contact">
+				<div>
+					<p class="xp-page-eyebrow">Contact</p>
+					<h2 id="home-contact">Have a problem worth solving?</h2>
+					<p>
+						I&rsquo;m always happy to talk about product engineering, platform work or building
+						teams. Drop me a line and say hello.
+					</p>
+				</div>
+				<div class="xp-page-contact-links">
+					<a class="xp-button" href={`mailto:${site.email}`}>Email</a>
+					<a
+						class="xp-button"
+						href={shellLinks.github.href}
+						target="_blank"
+						rel="noreferrer noopener"
+					>
+						GitHub <span aria-hidden="true">&#8599;</span>
+					</a>
+					<a
+						class="xp-button"
+						href={shellLinks.linkedin.href}
+						target="_blank"
+						rel="noreferrer noopener"
+					>
+						LinkedIn <span aria-hidden="true">&#8599;</span>
+					</a>
+				</div>
+			</aside>
+		</div>
+	</main>
 </BaseLayout>
-
-<style>
-	a {
-		text-decoration: none;
-	}
-	.hero {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 2rem;
-		overflow: hidden;
-	}
-
-	.hero img {
-		aspect-ratio: 5 / 4;
-		object-fit: cover;
-		object-position: top;
-		border-radius: 1.5rem;
-		box-shadow: var(--shadow-md);
-	}
-
-
-	.roles {
-			margin-top: 0.5rem;
-			display: flex;
-			gap: 0.5rem;
-			flex-wrap: wrap;
-	}
-
-	@media (min-width: 50em) {
-		.hero {
-			display: grid;
-			grid-template-columns: 1fr;
-			padding-inline: 2.5rem;
-			gap: 3.75rem;
-		}
-
-		.hero img {
-			aspect-ratio: 3 / 4;
-			border-radius: 4.5rem;
-			object-fit: cover;
-		}
-	}
-
-	/* ====================================================== */
-
-	.section {
-		display: grid;
-		gap: 2rem;
-	}
-
-	.with-background {
-		position: relative;
-	}
-
-	.with-background::before {
-		--hero-bg: var(--bg-image-subtle-2);
-
-		content: '';
-		position: absolute;
-		pointer-events: none;
-		left: 50%;
-		width: 100vw;
-		aspect-ratio: calc(2.25 / var(--bg-scale));
-		top: 0;
-		transform: translateY(-75%) translateX(-50%);
-		background:
-			url('/assets/backgrounds/noise.png') top center/220px repeat,
-			var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
-			var(--gray-999);
-		background-blend-mode: overlay, normal, normal, normal;
-		mix-blend-mode: var(--bg-blend-mode);
-		z-index: -1;
-	}
-
-	.with-background.bg-variant::before {
-		--hero-bg: var(--bg-image-subtle-1);
-	}
-
-	.section-header {
-		justify-self: center;
-		text-align: center;
-		max-width: 50ch;
-		font-size: var(--text-md);
-		color: var(--gray-300);
-	}
-
-	.section-header h3 {
-		font-size: var(--text-2xl);
-	}
-
-	@media (min-width: 50em) {
-		.section {
-			grid-template-columns: repeat(4, 1fr);
-			grid-template-areas: 'header header header header' 'gallery gallery gallery gallery';
-			gap: 5rem;
-		}
-
-		.section.with-cta {
-			grid-template-areas: 'header header header cta' 'gallery gallery gallery gallery';
-		}
-
-		.section-header {
-			grid-area: header;
-			font-size: var(--text-lg);
-		}
-
-		.section-header h3 {
-			font-size: var(--text-4xl);
-		}
-
-		.with-cta .section-header {
-			justify-self: flex-start;
-			text-align: left;
-		}
-
-		.gallery {
-			grid-area: gallery;
-		}
-
-		.cta {
-			grid-area: cta;
-		}
-	}
-
-	/* ====================================================== */
-
-	.mention-card {
-		display: flex;
-		height: 7rem;
-		justify-content: center;
-		align-items: center;
-		text-align: center;
-		border: 1px solid var(--gray-800);
-		border-radius: 1.5rem;
-		color: var(--gray-300);
-		background: var(--gradient-subtle);
-		box-shadow: var(--shadow-sm);
-	}
-
-	@media (min-width: 50em) {
-		.mention-card {
-			border-radius: 1.5rem;
-			height: 9.5rem;
-		}
-	}
-</style>

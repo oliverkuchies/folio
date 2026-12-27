@@ -1,0 +1,109 @@
+---
+import type { BrowseGroups } from '../../data/shell';
+import { site, startMenu } from '../../data/shell';
+import ShellIcon from './ShellIcon.astro';
+import StartMenuBrowseGroup from './StartMenuBrowseGroup.astro';
+import StartMenuLink from './StartMenuLink.astro';
+
+interface Props {
+	pathname: string;
+	browse: BrowseGroups;
+}
+
+const { pathname, browse } = Astro.props;
+---
+
+<details class="xp-start-menu">
+	<summary class="xp-start-button">
+		<ShellIcon name="start" size="22px" />
+		<span>Start</span>
+	</summary>
+
+	<nav class="xp-start-panel" aria-label="Start menu">
+		<header class="xp-start-header">
+			<img src={site.avatar} alt="" width="40" height="40" />
+			<div>
+				<strong>{site.name}</strong>
+				<small>Portfolio Edition</small>
+			</div>
+		</header>
+
+		<div class="xp-start-columns">
+			<section class="xp-start-section" aria-labelledby="xp-start-pinned">
+				<p class="xp-start-section-title" id="xp-start-pinned">Pinned</p>
+				<ul class="xp-start-list">
+					{startMenu.pinned.map((link) => <StartMenuLink link={link} pathname={pathname} />)}
+				</ul>
+			</section>
+
+			<section class="xp-start-section" aria-labelledby="xp-start-places">
+				<p class="xp-start-section-title" id="xp-start-places">Places</p>
+				<ul class="xp-start-list">
+					{startMenu.places.map((link) => <StartMenuLink link={link} pathname={pathname} />)}
+				</ul>
+			</section>
+		</div>
+
+		<details class="xp-start-browse">
+			<summary class="xp-start-link xp-start-browse-summary">
+				<ShellIcon name="folder" size="24px" />
+				<span class="xp-start-link-text">
+					<span class="xp-start-link-label">Browse</span>
+					<small>All programs</small>
+				</span>
+				<span class="xp-submenu-arrow" aria-hidden="true">▸</span>
+			</summary>
+
+			<div class="xp-start-browse-flyout" role="group" aria-label="Browse all programs">
+				<p class="xp-start-browse-heading">
+					<span>Browse</span>
+					<small>{browse.work.length + browse.blog.length} programs</small>
+				</p>
+
+				<div class="xp-start-browse-menu">
+					<StartMenuBrowseGroup
+						label="Work"
+						icon="briefcase"
+						countLabel="projects"
+						items={browse.work}
+					/>
+					<StartMenuBrowseGroup
+						label="Blog"
+						icon="notepad"
+						countLabel="posts"
+						items={browse.blog}
+					/>
+				</div>
+
+				<button type="button" class="xp-start-browse-back">Back</button>
+			</div>
+		</details>
+
+		<footer class="xp-start-footer">
+			<a class="xp-start-logoff" href="/" aria-label="Log off and return to the desktop">Log Off</a>
+			<div class="xp-start-socials" role="group" aria-label="Social links">
+				{
+					startMenu.socials.map((link) => (
+						<a
+							class="xp-start-social"
+							href={link.href}
+							aria-label={`${link.label} — opens in a new tab`}
+							title={link.label}
+							target="_blank"
+							rel="noreferrer noopener"
+						>
+							<ShellIcon name={link.icon} size="16px" />
+						</a>
+					))
+				}
+			</div>
+		</footer>
+	</nav>
+</details>
+
+<script>
+	import { initStartMenu } from '../../scripts/start-menu';
+
+	initStartMenu();
+	document.addEventListener('astro:page-load', initStartMenu);
+</script>

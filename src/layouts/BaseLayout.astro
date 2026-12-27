@@ -1,120 +1,72 @@
 ---
-// Learn about using Astro layouts:
-// https://docs.astro.build/en/core-concepts/layouts/
-
-// Component Imports
+import { getCollection } from 'astro:content';
 import MainHead from '../components/MainHead.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import DesktopShell from '../components/shell/DesktopShell.astro';
+import type { BrowseGroups, ShellIconName } from '../data/shell';
 
 interface Props {
 	title?: string | undefined;
 	description?: string | undefined;
 	image?: string | undefined;
+	noindex?: boolean | undefined;
+	windowTitle?: string | undefined;
+	windowIcon?: ShellIconName | undefined;
+	windowStatus?: string | undefined;
+	windowVariant?: 'normal' | 'error' | undefined;
 }
 
-console.log('got', Astro.props);
+const {
+	title,
+	description,
+	image,
+	noindex,
+	windowTitle,
+	windowIcon,
+	windowStatus,
+	windowVariant,
+} = Astro.props;
 
+const work = (await getCollection('work'))
+	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+	.map((post) => ({
+		id: post.id,
+		title: post.data.title,
+		href: `/work/${post.id}/`,
+		meta: post.data.organisation,
+	}));
+
+const blog = (await getCollection('blog'))
+	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+	.map((post) => ({
+		id: post.id,
+		title: post.data.title,
+		href: `/blog/${post.id}/`,
+		meta: post.data.organisation ?? post.data.publishDate.getFullYear().toString(),
+	}));
+
+const browse: BrowseGroups = { work, blog };
+const prefetchUrls = [...work, ...blog].map((item) => item.href);
+const appRoutes = ['/', '/about/', '/work/', '/blog/'];
+const appPrefetchUrls = appRoutes.filter((path) => path !== Astro.url.pathname);
 ---
 
-<html lang="en" class="theme-dark">
+<html lang="en">
 	<head>
-		<MainHead title={Astro.props.title} description={Astro.props.description} image={Astro.props.image} />
+		<MainHead title={title} description={description} image={image} noindex={noindex} />
+		<link rel="prefetch" as="style" href="/vendor/bootstrap-1.0.0.browser.css" />
+		{appPrefetchUrls.map((href) => <link rel="prefetch" href={href} />)}
+		{prefetchUrls.map((href) => <link rel="prefetch" href={href} />)}
 	</head>
-	<body>
-		<div class="stack backgrounds">
-			<Nav />
+	<body transition:animate="none">
+		<DesktopShell
+			pathname={Astro.url.pathname}
+			windowTitle={windowTitle ?? title ?? 'Welcome'}
+			windowIcon={windowIcon}
+			windowStatus={windowStatus}
+			windowVariant={windowVariant}
+			browse={browse}
+		>
 			<slot />
-			<Footer />
-		</div>
-
-		<script>
-			// Add “loaded” class once the document has completely loaded.
-			addEventListener('load', () => document.documentElement.classList.add('loaded'));
-		</script>
-
-		<style>
-			:root {
-				--_placeholder-bg: linear-gradient(transparent, transparent);
-				--bg-image-main: url('/assets/backgrounds/bg-main-light-800w.jpg');
-				--bg-image-main-curves: url('/assets/backgrounds/bg-main-light.svg');
-				--bg-image-subtle-1: var(--_placeholder-bg);
-				--bg-image-subtle-2: var(--_placeholder-bg);
-				--bg-image-footer: var(--_placeholder-bg);
-				--bg-svg-blend-mode: overlay;
-				--bg-blend-mode: darken;
-				--bg-image-aspect-ratio: 2.25;
-				--bg-scale: 1.68;
-				--bg-aspect-ratio: calc(var(--bg-image-aspect-ratio) / var(--bg-scale));
-				--bg-gradient-size: calc(var(--bg-scale) * 100%);
-			}
-
-			:root.theme-dark {
-				--bg-image-main: url('/assets/backgrounds/bg-main-dark-800w.jpg');
-				--bg-image-main-curves: url('/assets/backgrounds/bg-main-dark.svg');
-				--bg-svg-blend-mode: darken;
-				--bg-blend-mode: lighten;
-			}
-
-			/* These backgrounds are displayed below the fold, so we lazy load them
-			   once the `.loaded` class has been set.  */
-			:root.loaded {
-				--bg-image-subtle-1: url('/assets/backgrounds/bg-subtle-1-light-800w.jpg');
-				--bg-image-subtle-2: url('/assets/backgrounds/bg-subtle-2-light-800w.jpg');
-				--bg-image-footer: url('/assets/backgrounds/bg-footer-light-800w.jpg');
-			}
-			:root.loaded.theme-dark {
-				--bg-image-subtle-1: url('/assets/backgrounds/bg-subtle-1-dark-800w.jpg');
-				--bg-image-subtle-2: url('/assets/backgrounds/bg-subtle-2-dark-800w.jpg');
-				--bg-image-footer: url('/assets/backgrounds/bg-footer-dark-800w.jpg');
-			}
-
-			@media (min-width: 50em) {
-				:root {
-					--bg-scale: 1;
-					--bg-image-main: url('/assets/backgrounds/bg-main-light-1440w.jpg');
-				}
-				:root.theme-dark {
-					--bg-image-main: url('/assets/backgrounds/bg-main-dark-1440w.jpg');
-				}
-
-				:root.loaded {
-					--bg-image-subtle-1: url('/assets/backgrounds/bg-subtle-1-light-1440w.jpg');
-					--bg-image-subtle-2: url('/assets/backgrounds/bg-subtle-2-light-1440w.jpg');
-					--bg-image-footer: url('/assets/backgrounds/bg-footer-light-1440w.jpg');
-				}
-				:root.loaded.theme-dark {
-					--bg-image-subtle-1: url('/assets/backgrounds/bg-subtle-1-dark-1440w.jpg');
-					--bg-image-subtle-2: url('/assets/backgrounds/bg-subtle-2-dark-1440w.jpg');
-					--bg-image-footer: url('/assets/backgrounds/bg-footer-dark-1440w.jpg');
-				}
-			}
-
-			.backgrounds {
-				min-height: 100%;
-				isolation: isolate;
-				background:
-					/*noise*/
-					url('/assets/backgrounds/noise.png') top center/220px repeat,
-					/*footer*/ var(--bg-image-footer) bottom center/var(--bg-gradient-size) no-repeat,
-					/*header1*/ var(--bg-image-main-curves) top center/var(--bg-gradient-size) no-repeat,
-					/*header2*/ var(--bg-image-main) top center/var(--bg-gradient-size) no-repeat,
-					/*base*/ var(--gray-999);
-				background-blend-mode: /*noise*/
-					overlay,
-					/*footer*/ var(--bg-blend-mode),
-					/*header1*/ var(--bg-svg-blend-mode),
-					/*header2*/ normal,
-					/*base*/ normal;
-			}
-			@media (forced-colors: active) {
-				/* Deactivate custom backgrounds for high contrast users. */
-				.backgrounds {
-					background: none;
-					background-blend-mode: none;
-					--bg-gradient-size: none;
-				}
-			}
-		</style>
+		</DesktopShell>
 	</body>
 </html>

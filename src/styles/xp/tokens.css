@@ -1,0 +1,80 @@
+/**
+ * Windows XP-inspired design tokens.
+ *
+ * Phase 0 only defines the namespaced `--xp-*` tokens so shell components can
+ * be built against a stable vocabulary. Phase 2 remaps the existing
+ * `--gray-*` / `--accent-*` tokens to these values for the content reskin.
+ */
+
+:root {
+	/* Surfaces and bevels */
+	--xp-face: #ece9d8;
+	--xp-face-alt: #f6f5ec;
+	--xp-highlight: #ffffff;
+	--xp-shadow: #aca899;
+	--xp-dark-shadow: #716f64;
+	--xp-window-blue: #0831d9;
+
+	/* Selection and text */
+	--xp-selection: #316ac5;
+	--xp-selection-text: #ffffff;
+	--xp-link: #0054e3;
+	--xp-link-hover: #316ac5;
+	--xp-text: #000000;
+	--xp-text-muted: #4a4a4a;
+
+	/* Wallpaper (original artwork, not Microsoft's Bliss) */
+	--xp-desktop-sky: #6fb7ef;
+	--xp-desktop-hill: #5b9e35;
+	--xp-desktop-hill-dark: #357a38;
+
+	/* Gradients */
+	--xp-titlebar: linear-gradient(180deg, #0a63e8 0%, #3f8cf3 8%, #1e6fe0 45%, #0a4fd0 100%);
+	--xp-titlebar-inactive: linear-gradient(180deg, #7ba2e7, #6b8fd4);
+	--xp-taskbar: linear-gradient(
+		180deg,
+		#245edb 0%,
+		#3f8cf3 9%,
+		#245edb 18%,
+		#1e56c8 92%,
+		#1941a5 100%
+	);
+	--xp-start: linear-gradient(180deg, #3c9b00, #248a00 45%, #1c7a00 55%, #2f9b00);
+	--xp-button: linear-gradient(180deg, #ffffff 0%, #ece9d8 45%, #d8d4c8 100%);
+
+	/* Typography */
+	--xp-font-ui: Tahoma, 'Segoe UI', Verdana, sans-serif;
+	--xp-font-content: Tahoma, 'Segoe UI', Verdana, sans-serif;
+	--xp-font-code: 'Jetbrains Mono', 'Courier New', monospace;
+	--xp-text-sm: 11px;
+	--xp-text-md: 12px;
+	--xp-text-content: 15px;
+
+	/* Layout */
+	--xp-taskbar-height: 40px;
+	--xp-desktop-icon-size: 32px;
+	--xp-desktop-icon-cell-width: 80px;
+	--xp-desktop-icon-gap: 12px;
+	--xp-window-max-width: 1080px;
+	/* One window size for every route, with room left to drag it around. */
+	--xp-window-height: min(760px, calc(100dvh - var(--xp-taskbar-height) - 64px));
+	--xp-radius: 0px;
+
+	/* Motion */
+	--xp-motion-menu: 90ms;
+	--xp-motion-window: 120ms;
+	--xp-ease: ease-out;
+}
+
+@media (pointer: coarse) {
+	:root {
+		--xp-taskbar-height: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--xp-motion-menu: 0ms;
+		--xp-motion-window: 0ms;
+	}
+}

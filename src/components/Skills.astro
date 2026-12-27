@@ -4,17 +4,17 @@ import Icon from './Icon.astro';
 
 <section class="box skills">
 	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="terminal-window" color="var(--accent-regular)" size="2.5rem" gradient />
+		<Icon icon="terminal-window" color="var(--accent-regular)" size="1.75rem" />
 		<h2>End to end</h2>
 		<p>Experienced in building applications end-to-end, from planning architecture & infrastructure to development.</p>
 	</div>
 	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="trophy" color="var(--accent-regular)" size="2.5rem" gradient />
+		<Icon icon="trophy" color="var(--accent-regular)" size="1.75rem" />
 		<h2>Helping teams</h2>
 		<p>Building up the teams I work with to enable mastery amongst the team.</p>
 	</div>
 	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="strategy" color="var(--accent-regular)" size="2.5rem" gradient />
+		<Icon icon="strategy" color="var(--accent-regular)" size="1.75rem" />
 		<h2>Best practice</h2>
 		<p>Seeking clean code principles, and maintainable code.</p>
 	</div>
@@ -22,51 +22,40 @@ import Icon from './Icon.astro';
 
 <style>
 	.box {
-		border: 1px solid var(--gray-800);
-		border-radius: 0.75rem;
-		padding: 1.5rem;
-		background-color: var(--gray-999_40);
-		box-shadow: var(--shadow-sm);
+		padding: 16px;
+		border: 1px solid #aca899;
+		background: #f6f5ec;
+		box-shadow: inset 1px 1px #ffffff;
 	}
 
 	.skills {
 		display: flex;
 		flex-direction: column;
-		gap: 3rem;
+		gap: 20px;
 	}
 
 	.skills h2 {
-		font-size: var(--text-lg);
+		font-size: 16px;
 	}
 
 	.skills p {
-		color: var(--gray-400);
+		color: #444444;
+		font-size: 12px;
 	}
 
 	@media (min-width: 50em) {
 		.box {
-			border-radius: 1.5rem;
-			padding: 2.5rem;
+			padding: 20px 24px;
 		}
 
 		.skills {
 			display: grid;
 			grid-template-columns: repeat(3, 1fr);
-			gap: 5rem;
+			gap: 24px;
 		}
 
 		.skills h2 {
-			font-size: var(--text-2xl);
-		}
-	}
-
-	@media (max-width: 750px) {
-		.card p {
-			font-size: 0.75rem;
-		}
-
-		.card h2 {
-			font-size: 1rem;
+			font-size: 18px;
 		}
 	}
 </style>

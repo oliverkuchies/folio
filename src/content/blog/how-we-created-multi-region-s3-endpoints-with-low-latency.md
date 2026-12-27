@@ -5,13 +5,6 @@ image: /assets/blog/how-we-created-multi-region-s3-endpoints-with-low-latency/ic
 img_alt: S3 Icons
 description: |
   We figured out a way to reduce latency across multiple regions, have a read to see how we accomplished this!
-tags:
-  - Amazon S3
-  - Performance
-  - Latency
-  - Back End Development
-  - Front End Development
-  - Amazon Cloudfront
 ---
 
 Our team was looking into multiple solutions to serve files fast across multiple regions for the first request pre-cache.

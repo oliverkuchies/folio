@@ -1,8 +1,37 @@
 ---
-import Hero from '../components/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
 ---
 
-<BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+<BaseLayout
+	title="Not Found"
+	description="404 Error: this page was not found."
+	windowTitle="Error"
+	windowIcon="error"
+	windowStatus="Page not found"
+	windowVariant="error"
+>
+	<main class="xp-page">
+		<PageBanner
+			compact
+			tone="error"
+			eyebrow="Error 404"
+			title="Page not found."
+			lede="The page you requested could not be found. It may have moved, or the address might be wrong."
+		/>
+
+		<div class="xp-page-content">
+			<section class="xp-page-section" aria-labelledby="error-next">
+				<h2 class="xp-page-heading" id="error-next">Where to next?</h2>
+				<p class="xp-error-note">
+					Head back to the desktop, browse the work, or read the latest posts.
+				</p>
+				<div class="xp-error-actions">
+					<a class="xp-button cta-button" href="/">Go to the desktop</a>
+					<a class="xp-button" href="/work/">Browse work</a>
+					<a class="xp-button" href="/blog/">Read the blog</a>
+				</div>
+			</section>
+		</div>
+	</main>
 </BaseLayout>

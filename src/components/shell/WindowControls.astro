@@ -1,0 +1,80 @@
+---
+/**
+ * Real window controls shared by every XP window. Hidden when JavaScript is
+ * unavailable via the `html:not(.js)` rule, so they never present fake actions.
+ *
+ * The markup is intentionally action-driven: `window.ts` binds behavior by
+ * looking up `[data-xp-action]` inside the owning window, so a window only has
+ * to render this component to get the standard minimize/maximize/close set.
+ */
+
+export type WindowControlAction = 'minimize' | 'maximize' | 'close';
+
+interface Props {
+	/** Controls to render. Defaults to all three, in XP order. */
+	actions?: readonly WindowControlAction[];
+	/** Accessible label for the minimize button. */
+	minimizeLabel?: string;
+	/** Accessible label for the maximize button. */
+	maximizeLabel?: string;
+	/** Accessible label while the window is maximized. */
+	restoreLabel?: string;
+	/** Accessible label for the close button. */
+	closeLabel?: string;
+}
+
+const {
+	actions = ['minimize', 'maximize', 'close'],
+	minimizeLabel = 'Minimize window',
+	maximizeLabel = 'Maximize window',
+	restoreLabel = 'Restore window',
+	closeLabel = 'Close window',
+} = Astro.props;
+
+const includes = (action: WindowControlAction): boolean => actions.includes(action);
+---
+
+<div class="xp-window-controls">
+	{
+		includes('minimize') && (
+			<button
+				type="button"
+				class="xp-window-control xp-minimize"
+				data-xp-action="minimize"
+				aria-label={minimizeLabel}
+				title="Minimize"
+			>
+				_
+			</button>
+		)
+	}
+	{
+		includes('maximize') && (
+			<button
+				type="button"
+				class="xp-window-control xp-maximize"
+				data-xp-action="maximize"
+				data-xp-label-maximize={maximizeLabel}
+				data-xp-label-restore={restoreLabel}
+				aria-label={maximizeLabel}
+				aria-pressed="false"
+				title="Maximize"
+			>
+				□
+			</button>
+		)
+	}
+	{
+		includes('close') && (
+			<button
+				type="button"
+				class="xp-window-control xp-close"
+				data-xp-action="close"
+				aria-label={closeLabel}
+				title="Close"
+			>
+				×
+			</button>
+		)
+	}
+</div>

@@ -5,10 +5,6 @@ image: /assets/blog/how-to-lazy-load-web-components/image.png
 img_alt: Lazy Loading Web Components
 description: | 
   Lazy loading, when used correctly can enhance user experience. Have you tried lazy loading your web components?
-tags:
-  - Front End Development
-  - Lazy Loading
-  - Optimisation
 ---
 
 ## What is lazy loading?

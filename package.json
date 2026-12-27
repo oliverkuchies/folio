@@ -4,19 +4,25 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "predev": "npm run build:browser-css",
     "build": "astro build",
+    "prebuild": "npm run build:browser-css",
+    "build:browser-css": "node scripts/scope-bootstrap-v1.mjs",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.6",
-    "@astrojs/sitemap": "^3.4.0",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.6",
     "@vercel/og": "^0.8.5",
-    "astro": "^5.7.13",
-    "astro-og-canvas": "^0.7.0",
+    "astro": "^7.4.13",
     "react": "^19.1.1"
   },
   "devDependencies": {
-    "@types/react": "^19.1.12"
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.1.12",
+    "postcss": "^8.5.34",
+    "typescript": "^6.0.3"
   }
 }

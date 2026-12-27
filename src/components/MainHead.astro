@@ -1,30 +1,50 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
+import '../styles/xp/tokens.css';
+import '../styles/xp/base.css';
+import '../styles/xp/shell.css';
+import '../styles/xp/responsive.css';
+import '../styles/xp/browser.css';
+import '../styles/xp/pages.css';
 
 interface Props {
 	title?: string | undefined;
 	description?: string | undefined;
 	image?: string | undefined;
+	noindex?: boolean | undefined;
 }
 
 const {
 	title = 'Oliver Kucharzewski - Senior Software Engineer',
 	description = 'Senior Software Engineer specialising in Javascript, Node.js, React, and TypeScript.',
-	image
+	image,
+	noindex = false,
 } = Astro.props;
 ---
 
 <meta charset="UTF-8" />
+<ClientRouter />
 <meta name="title" property="og:title" content={title} />
 <meta name="description" property="og:description" content={description} />
 <meta property="og:image" content={image} />
-<meta name="viewport" content="width=device-width" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content="#245edb" />
+{noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
 <title>{title}</title>
 
+<!-- Mark JS as available before first paint so JS-only shell controls can stay hidden. -->
+<script is:inline>
+	document.documentElement.classList.add('js');
+	document.addEventListener('astro:after-swap', () => {
+		document.documentElement.classList.add('js');
+	});
+</script>
+
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z5KVSWQNMG"></script>
-<script>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-Z5KVSWQNMG"></script>
+<script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -33,9 +53,3 @@ const {
 </script>
 
 <link rel="icon" href="/favicon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-	href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Rubik:wght@500;600&display=swap"
-	rel="stylesheet"
-/>

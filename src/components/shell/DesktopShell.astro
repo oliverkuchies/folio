@@ -1,0 +1,68 @@
+---
+import type { BrowseGroups, ShellIconName } from '../../data/shell';
+import BrowserWindow from './BrowserWindow.astro';
+import DesktopIcons from './DesktopIcons.astro';
+import Taskbar from './Taskbar.astro';
+import WindowFrame from './WindowFrame.astro';
+
+interface Props {
+	pathname: string;
+	windowTitle: string;
+	windowIcon?: ShellIconName;
+	windowStatus?: string;
+	windowVariant?: 'normal' | 'error';
+	browse: BrowseGroups;
+}
+
+const {
+	pathname,
+	windowTitle,
+	windowIcon = 'computer',
+	windowStatus,
+	windowVariant = 'normal',
+	browse,
+} = Astro.props;
+---
+
+<a class="xp-skip-link" href="#main-content">Skip to content</a>
+
+<div class="xp-desktop">
+	<div class="xp-wallpaper" aria-hidden="true" transition:persist="xp-wallpaper"></div>
+
+	<div class="xp-desktop-area">
+		<DesktopIcons pathname={pathname} />
+
+		<WindowFrame
+			title={windowTitle}
+			icon={windowIcon}
+			status={windowStatus}
+			variant={windowVariant}
+			pathname={pathname}
+		>
+			<slot />
+		</WindowFrame>
+
+		<BrowserWindow />
+	</div>
+
+	<Taskbar
+		pathname={pathname}
+		windowTitle={windowTitle}
+		windowIcon={windowIcon}
+		browse={browse}
+	/>
+
+	<p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-xp-announcer></p>
+</div>
+
+<script>
+	import { initDesktopIcons } from '../../scripts/desktop-icons';
+	import { initWindow } from '../../scripts/window';
+
+	initDesktopIcons();
+	initWindow();
+	document.addEventListener('astro:page-load', () => {
+		initDesktopIcons();
+		initWindow();
+	});
+</script>

@@ -2,38 +2,114 @@
 import { getCollection } from 'astro:content';
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Newsletter from '../components/Newsletter.astro';
+import PageBanner from '../components/PageBanner.astro';
 
-import ContactCTA from '../components/ContactCTA.astro';
-import PostPreview from '../components/PostPreview.astro';
-import Hero from '../components/Hero.astro';
-import Grid from '../components/Grid.astro';
+import { formatDate } from '../lib/format';
 
 const blogPosts = (await getCollection('blog')).sort(
 	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
 );
+
+const postsByYear = blogPosts.reduce<Record<number, typeof blogPosts>>((groups, post) => {
+	const year = post.data.publishDate.getUTCFullYear();
+	(groups[year] ??= []).push(post);
+	return groups;
+}, {});
+
+const years = Object.keys(postsByYear)
+	.map(Number)
+	.sort((a, b) => b - a);
+
+const latestYear = years[0] ?? new Date().getFullYear();
 ---
 
 <BaseLayout
 	title="My Blog | Oliver Kucharzewski"
 	description="Have a read about what I have been learning about, and knowledge I wish to share."
+	windowTitle="My Blog"
+	windowIcon="notepad"
+	windowStatus={`${blogPosts.length} posts`}
 >
-	<div class="stack gap-20">
-		<main class="wrapper stack gap-8">
-			<Hero
-				title="My Posts"
-				tagline="See my most recent posts"
-				align="start"
-			/>
-			<Grid>
-				{
-					blogPosts.map((post) => (
-						<li>
-							<PostPreview type='blog' post={post} />
-						</li>
-					))
-				}
-			</Grid>
-		</main>
-		<ContactCTA />
-	</div>
+	<main class="xp-page">
+		<PageBanner
+			eyebrow="Writing · oliver.sydney"
+			title="Notes from the field."
+			lede="I write about front-end architecture, TypeScript, performance and the lessons that come from shipping software."
+		>
+			<dl slot="footer" class="xp-page-stats">
+				<div>
+					<dt>Posts</dt>
+					<dd>{blogPosts.length} published</dd>
+				</div>
+				<div>
+					<dt>Latest</dt>
+					<dd>{latestYear}</dd>
+				</div>
+				<div>
+					<dt>Focus</dt>
+					<dd>Front end and platform</dd>
+				</div>
+				<div>
+					<dt>Written by</dt>
+					<dd>Oliver Kucharzewski</dd>
+				</div>
+			</dl>
+		</PageBanner>
+
+		<div class="xp-page-content">
+			<section aria-labelledby="blog-archive">
+				<header class="xp-page-heading">
+					<p class="xp-page-eyebrow">Archive</p>
+					<h2 id="blog-archive">Every post, newest first</h2>
+					<p>
+						Long reads and short notes about the work behind the work. Pick anything that looks
+						useful.
+					</p>
+				</header>
+
+				<div class="xp-blog-years">
+					{
+						years.map((year) => (
+							<section class="xp-blog-year" aria-labelledby={`blog-year-${year}`}>
+								<h3 id={`blog-year-${year}`}>{year}</h3>
+								<ul class="xp-page-list">
+									{postsByYear[year].map((post) => (
+										<li>
+											<a
+												class="xp-page-entry"
+												href={`/blog/${post.id}/`}
+												data-xp-browse
+												data-xp-browse-title={post.data.title}
+											>
+												<time datetime={post.data.publishDate.toISOString()}>
+													{formatDate(post.data.publishDate)}
+												</time>
+												<span>
+													<span class="xp-page-entry-title">{post.data.title}</span>
+													<span class="xp-page-entry-desc">{post.data.description}</span>
+												</span>
+												<span class="xp-page-entry-arrow" aria-hidden="true">
+													&rarr;
+												</span>
+											</a>
+										</li>
+									))}
+								</ul>
+							</section>
+						))
+					}
+				</div>
+			</section>
+
+			<section class="xp-blog-subscribe" aria-labelledby="blog-subscribe">
+				<header class="xp-page-heading">
+					<p class="xp-page-eyebrow">Newsletter</p>
+					<h2 id="blog-subscribe">New posts in your inbox</h2>
+					<p>No schedule and no noise. Just the occasional note when something is worth sharing.</p>
+				</header>
+				<Newsletter message="Sign up and I will let you know when a new post lands." />
+			</section>
+		</div>
+	</main>
 </BaseLayout>

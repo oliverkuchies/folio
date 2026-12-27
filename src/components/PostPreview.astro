@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/format';
 
 interface Props {
 	type: 'work' | 'blog';
@@ -8,56 +9,87 @@ interface Props {
 
 const { data, id } = Astro.props.post;
 const { type } = Astro.props;
+const date = formatDate(data.publishDate);
 ---
 
-<a class="card" href={`/${type}/${id}/`}>
+<a
+	class="card"
+	href={`/${type}/${id}/`}
+	data-xp-browse
+	data-xp-browse-title={data.title}
+>
+	{data.image && <img src={data.image} alt={data.img_alt ?? ''} loading="lazy" />}
 	<div class="card-text">
 		<h4 class="title">{data.title}</h4>
-		<p>{data.description}</p>
+		{'organisation' in data && data.organisation ? <p class="organisation">{data.organisation}</p> : <></>}
+		<p class="card-description">{data.description}</p>
+		<time class="card-date" datetime={data.publishDate.toISOString()}>{date}</time>
 	</div>
 </a>
 
 <style>
-	.card {
-		text-decoration: none;
+	a.card {
 		display: flex;
 		flex-direction: column;
-		gap: 20px;
-		box-shadow: 2px 2px 30px 2px #271936;
-		background-color: #1f1f1f;
-		color: 2px solid #302f30;
+		height: 100%;
+		border: 1px solid #aca899;
+		background: #f6f5ec;
+		box-shadow: inset 1px 1px #ffffff;
+		color: #000000;
+		text-decoration: none;
+		transition:
+			background-color 0.12s linear,
+			border-color 0.12s linear;
 	}
 
-	.card:hover {
-		box-shadow: 2px 2px 30px 2px #271936, 0px 0px 20px 0px #271936;
-		transform: scale(1.02);
-		transition: all 0.2s ease-in-out;
-	}
-
-	.card img {
-		max-height: 250px;
-		object-fit: cover;
-	}
-
-	.card p {
-		color: white;
-		padding: 10px 0px;
+	a.card:hover,
+	a.card:focus-visible {
+		border-color: #316ac5;
+		background: #dbe8fb;
+		color: #000000;
+		outline: 1px dotted #316ac5;
+		outline-offset: -3px;
 	}
 
 	.card > .card-text {
-		padding: 20px 20px;
-		min-height: 175px;
-		justify-content: center;
 		display: flex;
 		flex-direction: column;
+		gap: 4px;
+		min-height: 150px;
+		padding: 12px;
+	}
+
+	.card img {
+		width: 100%;
+		max-height: 250px;
+		object-fit: cover;
+		border-bottom: 1px solid #aca899;
 	}
 
 	.card .title {
+		margin: 0;
+		color: #000000;
+		font: 700 15px/1.25 var(--xp-font-ui);
 		text-decoration: none;
-    	font-weight: bold;
-		background: linear-gradient(45deg, #d42e2e, #973bfc, #e7e9eb);
-		-webkit-background-clip: text;
-		color: transparent;
-		text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.2);
+	}
+
+	.card .organisation {
+		margin: 0;
+		color: #666666;
+		font: italic 11px/1.2 var(--xp-font-ui);
+	}
+
+	.card .card-description {
+		margin: 0;
+		padding: 0;
+		color: #333333;
+		font: 12px/1.45 var(--xp-font-ui);
+	}
+
+	.card .card-date {
+		margin-top: auto;
+		padding-top: 4px;
+		color: #666666;
+		font: 10px/1.2 var(--xp-font-ui);
 	}
 </style>

@@ -1,20 +1,11 @@
 ---
 title: Add To Cart
+organisation: Nosto
 publishDate: 2025-03-02 00:00:00
 image: /assets/projects/add-to-cart.webp
 img_alt: Add To Cart functionality for UGC Widgets using Shopify
 description: |
   I developed an add to cart integration to allow customer facing websites to integrate with Shopify.
-tags:
-  - Front End Development
-  - Back End Development
-  - Microservices
-  - Preact
-  - Typescript
-  - Storybook
-  - Jest
-  - Cypress
-  - AWS S3
 ---
 
 I developed the entirety of the Add To Cart UI, which utilised Shopify API to retrieve variants, pricing, stock levels etc.

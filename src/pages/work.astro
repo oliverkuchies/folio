@@ -1,39 +1,114 @@
 ---
 import { getCollection } from 'astro:content';
 
-import NoFollow from '../layouts/NoFollow.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageBanner from '../components/PageBanner.astro';
 
-import ContactCTA from '../components/ContactCTA.astro';
-import PostPreview from '../components/PostPreview.astro';
-import Hero from '../components/Hero.astro';
-import Grid from '../components/Grid.astro';
+import { shellLinks, site } from '../data/shell';
+import { formatDate } from '../lib/format';
 
 const projects = (await getCollection('work')).sort(
 	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
 );
 ---
 
-<NoFollow
+<BaseLayout
 	title="My Work | Oliver Kucharzewski"
-	description="Learn about Oliver Kucharzewski's most recent projects"
+	description="Learn about Oliver Kucharzewski's most recent projects."
+	windowTitle="My Work"
+	windowIcon="briefcase"
+	windowStatus={`${projects.length} projects`}
 >
-	<div class="stack gap-20">
-		<main class="wrapper stack gap-8">
-			<Hero
-				title="My Work"
-				tagline="See my most recent projects below to get an idea of my past experience."
-				align="start"
-			/>
-			<Grid>
-				{
-					projects.map((project) => (
-						<li>
-							<PostPreview type="work" post={project} />
-						</li>
-					))
-				}
-			</Grid>
-		</main>
-		<ContactCTA />
-	</div>
+	<main class="xp-page">
+		<PageBanner
+			eyebrow="Selected work · oliver.sydney"
+			title="Things I have built."
+			lede="A selection of projects from the last few years. Each one taught me something about shipping software that lasts."
+		/>
+
+		<div class="xp-page-content">
+			<section class="xp-page-section" aria-labelledby="work-index">
+				<header class="xp-page-heading xp-page-heading-row">
+					<div>
+						<p class="xp-page-eyebrow">Project index</p>
+						<h2 id="work-index">Selected projects</h2>
+						<p>
+							Open any project to read the full story. The work covers analytics, observability,
+							bundles, widgets and the small details that make products feel fast.
+						</p>
+					</div>
+					<a class="xp-page-more" href="/about/">About me</a>
+				</header>
+
+				<ul class="xp-work-list">
+					{
+						projects.map((project) => (
+							<li>
+								<a
+									class="xp-work-item"
+									href={`/work/${project.id}/`}
+									data-xp-browse
+									data-xp-browse-title={project.data.title}
+								>
+									<span class="xp-work-thumb" aria-hidden="true">
+										{project.data.image ? (
+											<img src={project.data.image} alt="" loading="lazy" />
+										) : (
+											<span class="xp-work-thumb-fallback">
+												<Icon icon="rocket-launch" size="1.6rem" />
+											</span>
+										)}
+									</span>
+									<span class="xp-work-body">
+										<span class="xp-work-meta">
+											<span>{project.data.organisation}</span>
+											<time datetime={project.data.publishDate.toISOString()}>
+												{formatDate(project.data.publishDate)}
+											</time>
+										</span>
+										<span class="xp-work-title">{project.data.title}</span>
+										<span class="xp-work-desc">{project.data.description}</span>
+									</span>
+									<span class="xp-work-arrow" aria-hidden="true">
+										&rarr;
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<aside class="xp-page-contact" aria-labelledby="work-contact">
+				<div>
+					<p class="xp-page-eyebrow">Contact</p>
+					<h2 id="work-contact">Have a project in mind?</h2>
+					<p>
+						I enjoy work that needs both a wide view and a close one. If you are building something
+						ambitious, I would love to hear about it.
+					</p>
+				</div>
+				<div class="xp-page-contact-links">
+					<a class="xp-button" href={`mailto:${site.email}`}>Email</a>
+					<a
+						class="xp-button"
+						href={shellLinks.github.href}
+						target="_blank"
+						rel="noreferrer noopener"
+					>
+						GitHub <span aria-hidden="true">&#8599;</span>
+					</a>
+					<a
+						class="xp-button"
+						href={shellLinks.linkedin.href}
+						target="_blank"
+						rel="noreferrer noopener"
+					>
+						LinkedIn <span aria-hidden="true">&#8599;</span>
+					</a>
+				</div>
+			</aside>
+		</div>
+	</main>
 </BaseLayout>

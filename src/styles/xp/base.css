@@ -1,0 +1,172 @@
+/**
+ * XP light theme remap + shared content defaults.
+ *
+ * Kept separate from tokens.css so the namespaced `--xp-*` vocabulary stays
+ * stable while existing components continue to consume `--gray-*`/`--accent-*`.
+ */
+
+:root {
+	color-scheme: light;
+
+	--component-border-highlight: 1px solid #ffffff;
+	--component-border-default: 1px solid #aca899;
+
+	--gray-0: #000000;
+	--gray-50: #1a1a1a;
+	--gray-100: #1f1f1f;
+	--gray-200: #333333;
+	--gray-300: #4a4a4a;
+	--gray-400: #666666;
+	--gray-500: #808080;
+	--gray-600: #a0a0a0;
+	--gray-700: #c0c0c0;
+	--gray-800: #d4d0c8;
+	--gray-900: #ece9d8;
+	--gray-999: #ece9d8;
+	--gray-999_40: #f6f5ec;
+
+	--accent-light: #99c1f1;
+	--accent-regular: #0054e3;
+	--accent-regular-hover: #316ac5;
+	--accent-overlay: rgba(49, 106, 197, 0.25);
+	--accent-subtle-overlay: rgba(49, 106, 197, 0.12);
+	--accent-text-over: #ffffff;
+	--accent-dark: #003399;
+	--accent-darker: #dbe8fb;
+
+	--link-color: var(--xp-link);
+	--gradient-stop-1: #2f7fd4;
+	--gradient-stop-2: #3b8ee8;
+	--gradient-stop-3: #003399;
+	--gradient-subtle: linear-gradient(180deg, #ffffff, #f6f5ec);
+	--gradient-accent: linear-gradient(180deg, #5aa3f7, #0054e3);
+	--gradient-accent-orange: linear-gradient(180deg, #f5c84a, #d79b00);
+	--gradient-stroke: linear-gradient(180deg, #ffffff, #aca899);
+
+	--shadow-sm: 1px 1px 0 rgba(0, 0, 0, 0.2);
+	--shadow-md: 2px 2px 0 rgba(0, 0, 0, 0.2);
+	--shadow-lg: 3px 3px 0 rgba(0, 0, 0, 0.25);
+	--theme-transition: 0.12s linear;
+}
+
+html,
+body {
+	height: 100%;
+	overflow: hidden;
+}
+
+body {
+	overflow: hidden;
+	background: var(--xp-desktop-sky);
+	color: var(--gray-200);
+	font-family: var(--xp-font-ui);
+	font-size: var(--xp-text-md);
+	line-height: 1.4;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+	color: var(--gray-0);
+	font-family: var(--xp-font-ui);
+}
+
+.xp-window-body h1 {
+	font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.xp-window-body h2 {
+	font-size: clamp(1.35rem, 3vw, 1.75rem);
+}
+
+.xp-window-body h3 {
+	font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+}
+
+.xp-window-body p,
+.xp-window-body ul,
+.xp-window-body li {
+	font-size: var(--xp-text-content);
+	line-height: 1.5;
+}
+
+.xp-window-body a {
+	color: var(--xp-link);
+}
+
+.xp-window-body a:hover,
+.xp-window-body a:focus {
+	color: var(--xp-link-hover);
+}
+
+.wrapper {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	width: 100%;
+	max-width: min(100%, 72rem);
+	margin-inline: auto;
+	padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+/*
+ * Every route uses a .stack or .wrapper as its page root inside the window
+ * body. Give those roots vertical padding so content never sits flush against
+ * the titlebar or statusbar.
+ */
+.xp-window-body > .stack,
+.xp-window-body > .wrapper {
+	padding-block: clamp(20px, 3vw, 30px);
+}
+
+main,
+section {
+	min-width: 0;
+}
+
+::selection {
+	background: var(--xp-selection);
+	color: var(--xp-selection-text);
+}
+
+.xp-icon {
+	display: block;
+	flex: none;
+	overflow: visible;
+}
+
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+	outline: 2px dotted #000000;
+	outline-offset: 2px;
+}
+
+.xp-desktop :where(a, summary):focus-visible {
+	outline-color: #ffffff;
+}
+
+.xp-window-body {
+	scrollbar-color: #c0c0c0 #f0efe4;
+	scrollbar-width: auto;
+}
+
+.xp-window-body::-webkit-scrollbar {
+	width: 16px;
+	height: 16px;
+}
+
+.xp-window-body::-webkit-scrollbar-track {
+	background: #f0efe4;
+	border-inline-start: 1px solid #aca899;
+}
+
+.xp-window-body::-webkit-scrollbar-thumb {
+	background: #c0c0c0;
+	border: 1px solid #716f64;
+	box-shadow: inset 1px 1px #ffffff;
+}
+
+.xp-window-body::-webkit-scrollbar-corner {
+	background: #f0efe4;
+}

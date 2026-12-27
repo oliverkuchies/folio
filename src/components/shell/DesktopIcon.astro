@@ -1,0 +1,39 @@
+---
+import type { ShellLink } from '../../data/shell';
+import { isCurrentPath, isExternal } from '../../lib/routes';
+import ShellIcon from './ShellIcon.astro';
+
+interface Props {
+	link: ShellLink;
+	pathname: string;
+}
+
+const { link, pathname } = Astro.props;
+const current = isCurrentPath(pathname, link.href, import.meta.env.BASE_URL);
+const external = isExternal(link.href);
+const opensInNewTab = link.external === true;
+const label = [
+	link.label,
+	link.description,
+	opensInNewTab ? 'opens in a new tab' : undefined,
+]
+	.filter(Boolean)
+	.join(' — ');
+---
+
+<li class="xp-desktop-icon-item" data-icon-id={link.id}>
+	<a
+		class:list={['xp-desktop-icon', { 'is-current': current }]}
+		draggable="false"
+		href={link.href}
+		aria-current={current ? 'page' : undefined}
+		aria-label={label}
+		title={link.description ?? link.label}
+		target={opensInNewTab ? '_blank' : undefined}
+		rel={opensInNewTab ? 'noreferrer noopener' : undefined}
+		data-external={external ? 'true' : undefined}
+	>
+		<ShellIcon name={link.icon} />
+		<span class="xp-desktop-icon-label">{link.label}</span>
+	</a>
+</li>

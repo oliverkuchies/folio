@@ -1,0 +1,44 @@
+---
+import type { ShellIconName } from '../../data/shell';
+import ShellIcon from './ShellIcon.astro';
+import WindowControls from './WindowControls.astro';
+
+interface Props {
+	title: string;
+	icon?: ShellIconName;
+	status?: string;
+	variant?: 'normal' | 'error';
+	pathname: string;
+}
+
+const {
+	title,
+	icon = 'document',
+	status = 'Ready',
+	variant = 'normal',
+	pathname,
+} = Astro.props;
+---
+
+<section
+	id="xp-window"
+	class:list={['xp-window', { 'is-error': variant === 'error' }]}
+	aria-labelledby="xp-window-title"
+	data-xp-window
+	data-window-path={pathname}
+>
+	<header class="xp-window-titlebar">
+		<ShellIcon name={icon} size="16px" class="xp-window-icon" />
+		<span class="xp-window-title" id="xp-window-title">{title}</span>
+		<WindowControls />
+	</header>
+
+	<div class="xp-window-body" id="main-content" tabindex="-1">
+		<slot />
+	</div>
+
+	<footer class="xp-window-statusbar">
+		<span class="xp-status-cell">{status}</span>
+		<span class="xp-status-cell xp-status-cell-right">Portfolio</span>
+	</footer>
+</section>

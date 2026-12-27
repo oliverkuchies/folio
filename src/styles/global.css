@@ -1,7 +1,7 @@
 /* Global variables */
 :root {
-	--component-border-highlight: 1px solid #c10ac1;
-	--component-border-default: 1px solid #29053b;
+	--component-border-highlight: 1px solid var(--xp-highlight);
+	--component-border-default: 1px solid var(--xp-shadow);
 
 	/* Gradients */
 	--gradient-stop-1: var(--accent-light);
@@ -14,21 +14,13 @@
 		var(--gradient-stop-2),
 		var(--gradient-stop-3)
 	);
-	--gradient-accent-orange: linear-gradient(
-		150deg,
-		#ca7879,
-		var(--accent-regular),
-		var(--accent-dark)
-	);
-	--gradient-stroke: linear-gradient(180deg, var(--gray-900), var(--gray-700));
+	--gradient-accent-orange: linear-gradient(180deg, #f5c84a, #d79b00);
+	--gradient-stroke: linear-gradient(180deg, #ffffff, #aca899);
 
 	/* Shadows */
-	--shadow-sm: 0px 6px 3px rgba(9, 11, 17, 0.01), 0px 4px 2px rgba(9, 11, 17, 0.01),
-		0px 2px 2px rgba(9, 11, 17, 0.02), 0px 0px 1px rgba(9, 11, 17, 0.03);
-	--shadow-md: 0px 28px 11px rgba(9, 11, 17, 0.01), 0px 16px 10px rgba(9, 11, 17, 0.03),
-		0px 7px 7px rgba(9, 11, 17, 0.05), 0px 2px 4px rgba(9, 11, 17, 0.06);
-	--shadow-lg: 0px 62px 25px rgba(9, 11, 17, 0.01), 0px 35px 21px rgba(9, 11, 17, 0.05),
-		0px 16px 16px rgba(9, 11, 17, 0.1), 0px 4px 9px rgba(9, 11, 17, 0.12);
+	--shadow-sm: 1px 1px 0 rgba(0, 0, 0, 0.2);
+	--shadow-md: 2px 2px 0 rgba(0, 0, 0, 0.2);
+	--shadow-lg: 3px 3px 0 rgba(0, 0, 0, 0.25);
 
 	/* Text Sizes */
 	--text-sm: 0.875rem;
@@ -44,56 +36,14 @@
 	/* Fonts */
 	--font-system: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
 		Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-	--font-body: 'Public Sans', var(--font-system);
-	--font-brand: Rubik, var(--font-system);
+	--font-body: var(--xp-font-ui, Tahoma, 'Segoe UI', Verdana, sans-serif);
+	--font-brand: var(--xp-font-ui, Tahoma, 'Segoe UI', Verdana, sans-serif);
 
 	/* Transitions */
 	--theme-transition: 0.2s ease-in-out;
 }
 
-:root.theme-dark {
-	--gray-0: #ffffff;
-	--gray-50: #f3f4f7;
-	--gray-100: #e3e6ee;
-	--gray-200: #c3cadb;
-	--gray-300: #a3acc8;
-	--gray-400: #8490b5;
-	--gray-500: #6474a2;
-	--gray-600: #505d84;
-	--gray-700: #3d4663;
-	--gray-800: #283044;
-	--gray-900: #141925;
-	--gray-999-basis: 225, 31%, 5%;
-	--gray-999: #090b11;
 
-	--accent-light: #540354;
-	--accent-regular: #7611a6;
-	--accent-regular-hover: #9b2de0;
-	--accent-overlay: hsla(280, 89%, 67%, 0.33);
-	--accent-subtle-overlay: hsla(281, 81%, 36%, 0.33);
-	--accent-text-over: var(--gray-0);
-	--accent-dark: #141414;
-	--accent-darker: #3a003a;
-
-	--link-color: var(--accent-regular);
-
-	--gradient-stop-1: #4c11c6;
-	--gradient-subtle: linear-gradient(150deg, var(--gray-900) 19%, var(--gray-999) 81%);
-	--gradient-accent-orange: linear-gradient(
-		150deg,
-		#ca7879,
-		var(--accent-regular),
-		var(--accent-light)
-	);
-	--gradient-stroke: linear-gradient(180deg, var(--gray-600), var(--gray-800));
-
-	--shadow-sm: 0px 6px 3px rgba(255, 255, 255, 0.01), 0px 4px 2px rgba(255, 255, 255, 0.01),
-		0px 2px 2px rgba(255, 255, 255, 0.02), 0px 0px 1px rgba(255, 255, 255, 0.03);
-	--shadow-md: 0px 28px 11px rgba(255, 255, 255, 0.01), 0px 16px 10px rgba(255, 255, 255, 0.03),
-		0px 7px 7px rgba(255, 255, 255, 0.05), 0px 2px 4px rgba(255, 255, 255, 0.06);
-	--shadow-lg: 0px 62px 25px rgba(255, 255, 255, 0.01), 0px 35px 21px rgba(255, 255, 255, 0.05),
-		0px 16px 16px rgba(255, 255, 255, 0.1), 0px 4px 9px rgba(255, 255, 255, 0.12);
-}
 
 html,
 body {
@@ -102,12 +52,12 @@ body {
 }
 
 body {
-	background-color: var(--gray-999);
+	background-color: var(--xp-desktop-sky);
 	color: var(--gray-200);
 	font-family: var(--font-body);
 	-webkit-font-smoothing: antialiased;
-	line-height: 1.5;
-	font-size: 20px;
+	line-height: 1.4;
+	font-size: var(--xp-text-md);
 }
 
 *,
@@ -176,6 +126,8 @@ h5 {
     flex-direction: column;
     max-width: 80%;
     padding-inline: 1.5rem;
+	display: grid;
+	gap: 20px;
 }
 
 .stack {
@@ -210,65 +162,67 @@ h5 {
 
 @font-face {
 	font-family: 'Jetbrains Mono';
-	src: url('/fonts/JetBrainsMono[wwght].ttf') format('ttf');
+	src: url('/fonts/JetBrainsMono[wght].ttf') format('truetype');
 	font-weight: 100 900;
 	font-style: normal;
+	font-display: swap;
 }
 
 .astro-code {
-	background-color: #141414;
-    border-radius: 5px;
-    color: #e1e4e8;
-    overflow-x: auto;
-    padding: 20px;
-	font-size: 14px;
+	overflow-x: auto;
+	padding: 10px 12px;
+	border: 1px solid #716f64;
+	background-color: #0a0a0a;
+	box-shadow: inset 1px 1px #4a4a4a;
+	color: #e6e6e6;
+	font-size: 12px;
 }
 
 p, ul, li {
-	font-size: var(--text-md);
+	font-size: var(--xp-text-content);
+	line-height: 1.5;
 }
 
 .astro-code code {
+	background: transparent;
+	border: 0;
+	padding: 0;
 	font-family: 'Jetbrains Mono', monospace;
+	font-size: 12px;
 }
 
 code {
-	background-color: var(--accent-darker);
-    border: 1px solid var(--accent-light);
-    font-size: var(--text-sm);
-    font-weight: bold;
-    padding: 2px;
-    border-radius: 5px;
+	padding: 1px 3px;
+	border: 1px solid #aca899;
+	background-color: #f6f5ec;
+	color: #000000;
+	font-family: 'Jetbrains Mono', monospace;
+	font-size: 11px;
+	font-weight: 400;
 }
 
 table {
-	border-collapse: collapse;
 	width: 100%;
-	margin-top: 1rem;
-	margin-bottom: 1rem;
-	background-color: var(--accent-darker);
-	box-shadow: var(--shadow-sm);
-	border: var(--component-border-default);
-	font-size: var(--text-sm);
-	th {
-		border: var(--component-border-default);
-		padding: 0.5rem 1rem;
-		text-align: left;
-		background-color: var(--accent-light);
-	}
-	td {
-		border: var(--component-border-default);
-		padding: 0.5rem 1rem;
-		text-align: left;
-	}
+	margin-block: 1rem;
+	border: 1px solid #aca899;
+	border-collapse: collapse;
+	background-color: #ffffff;
+	font-size: 12px;
 }
 
-.astro-code code {
-	background-color: transparent;
-	border: none;
-	padding: 0;
-	border-radius: 0;
-	font-size: var(--text-sm);
+table th {
+	padding: 4px 8px;
+	border: 1px solid #aca899;
+	background-color: #dbe8fb;
+	color: #000000;
+	font-weight: 700;
+	text-align: left;
+}
+
+table td {
+	padding: 4px 8px;
+	border: 1px solid #aca899;
+	text-align: left;
 }
 
 @media (max-width: 500px) {

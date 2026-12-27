@@ -5,9 +5,6 @@ image: /assets/og/overcoming-the-legacy-stack-blues.png
 description: | 
   Legacy Stack are the words every engineer dread, but you can overcome it.
 
-tags:
-  - Front End Development
-  - Back End Development
 ---
 
 

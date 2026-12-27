@@ -1,0 +1,123 @@
+---
+import Icon from '../Icon.astro';
+import ShellIcon from './ShellIcon.astro';
+import WindowControls from './WindowControls.astro';
+import { site, shellLinks } from '../../data/shell';
+
+const nav = [shellLinks.home, shellLinks.work, shellLinks.blog, shellLinks.about];
+const year = new Date().getFullYear();
+---
+
+<template data-xp-browser-template>
+	<section
+		class="xp-window xp-browser"
+		role="region"
+		aria-labelledby="xp-browser-title"
+		data-xp-browser
+		hidden
+		aria-hidden="true"
+	>
+		<header class="xp-window-titlebar xp-browser-titlebar">
+			<ShellIcon name="globe" size="16px" class="xp-window-icon" />
+			<span class="xp-window-title" data-xp-browser-title>Internet Explorer</span>
+			<WindowControls
+				minimizeLabel="Minimize Internet Explorer"
+				maximizeLabel="Maximize Internet Explorer"
+				restoreLabel="Restore Internet Explorer"
+				closeLabel="Close Internet Explorer"
+			/>
+		</header>
+
+		<div class="xp-browser-toolbar" role="toolbar" aria-label="Browser toolbar">
+			<button
+				type="button"
+				class="xp-browser-toolbar-button"
+				data-xp-browser-action="back"
+				aria-label="Back"
+				title="Back"
+				disabled
+			>
+				<Icon icon="arrow-left" size="14px" />
+			</button>
+			<button
+				type="button"
+				class="xp-browser-toolbar-button"
+				data-xp-browser-action="forward"
+				aria-label="Forward"
+				title="Forward"
+				disabled
+			>
+				<Icon icon="arrow-right" size="14px" />
+			</button>
+			<button
+				type="button"
+				class="xp-browser-toolbar-button"
+				data-xp-browser-action="refresh"
+				aria-label="Refresh"
+				title="Refresh"
+			>
+				<Icon icon="arrow-clockwise" size="14px" />
+			</button>
+
+			<span class="xp-browser-separator" aria-hidden="true"></span>
+
+			<div class="xp-browser-address">
+				<ShellIcon name="globe" size="14px" />
+				<span class="sr-only">Address: </span>
+				<span data-xp-browser-address>about:blank</span>
+			</div>
+		</div>
+
+		<div
+			class="xp-window-body xp-browser-body"
+			data-xp-browser-content
+			tabindex="-1"
+			aria-busy="false"
+		>
+			<div class="xp-browser-loading">
+				Select a post from <strong>Start &gt; Blog</strong> or a project from
+				<strong>Start &gt; Work</strong>.
+			</div>
+		</div>
+
+		<footer class="xp-window-statusbar">
+			<span class="xp-status-cell" data-xp-browser-status>Ready</span>
+			<span class="xp-status-cell xp-status-cell-right">Internet</span>
+		</footer>
+	</section>
+</template>
+
+<template data-xp-browser-topbar>
+	<div class="topbar">
+		<div class="container">
+			<a class="logo" href="/">{site.name}</a>
+			<ul>
+				{nav.map((item) => (
+					<li>
+						<a href={item.href}>{item.label}</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+</template>
+
+<template data-xp-browser-footer>
+	<footer class="xp-browser-footer">
+		<div class="container">
+			<p>© {year} {site.name}</p>
+			<ul>
+				<li><a href={`mailto:${site.email}`}>Email</a></li>
+				<li><a href={shellLinks.github.href} target="_blank" rel="noreferrer noopener">GitHub</a></li>
+				<li><a href={shellLinks.linkedin.href} target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
+			</ul>
+		</div>
+	</footer>
+</template>
+
+<script>
+	import { initBrowser } from '../../scripts/browser';
+
+	initBrowser();
+	document.addEventListener('astro:page-load', initBrowser);
+</script>

@@ -5,10 +5,6 @@ image: /assets/blog/how-to-debug-front-end-web-apps/image.png
 img_alt: Debugging front end applications
 description: |
   Front end applications can be tricky to debug. This guide will tell you where to start
-tags:
-  - Front End Development
-  - Debugging
-  - Sourcemaps
 ---
 When developing front end applications, developers are often tempted to debug their applications in repetitive manners which take extensive time and deliver little results.
 

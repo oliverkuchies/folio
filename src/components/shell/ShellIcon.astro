@@ -1,0 +1,23 @@
+---
+import type { ShellIconName } from '../../data/shell';
+import { shellIconPaths } from './shellIconPaths';
+
+interface Props {
+	name: ShellIconName;
+	size?: string;
+	class?: string;
+}
+
+const { name, size = '32px', class: className } = Astro.props;
+const markup = shellIconPaths[name];
+---
+
+<svg
+	class:list={['xp-icon', className]}
+	width={size}
+	height={size}
+	viewBox="0 0 32 32"
+	aria-hidden="true"
+	focusable="false"
+	set:html={markup}
+/>

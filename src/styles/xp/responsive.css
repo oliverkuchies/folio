@@ -1,0 +1,275 @@
+@media (max-width: 61.99em) {
+	.xp-desktop-area {
+		gap: 10px;
+		padding: 10px;
+	}
+
+	.xp-desktop-icons.is-movable {
+		inset: 10px;
+	}
+
+	.xp-window {
+		width: 100%;
+	}
+}
+
+@media (max-width: 47.99em) {
+	.xp-desktop-area {
+		display: block;
+		padding: 4px;
+	}
+
+	.xp-desktop-area > .xp-desktop-icons {
+		display: none;
+	}
+
+	.xp-window {
+		width: 100%;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		border-width: 1px;
+		border-top-width: 2px;
+		box-shadow: none;
+	}
+
+	.xp-window-titlebar {
+		min-height: 30px;
+		padding-top: 2px;
+		cursor: default;
+	}
+
+	.xp-window-controls {
+		display: flex;
+	}
+
+	.xp-window-controls .xp-minimize,
+	.xp-window-controls .xp-maximize {
+		display: none;
+	}
+
+	.xp-window-control {
+		width: 27px;
+		height: 27px;
+	}
+
+	.xp-resize-handle {
+		display: none;
+	}
+
+	.xp-window-body {
+		border-inline: 0;
+	}
+
+	.xp-window-statusbar {
+		min-height: 20px;
+	}
+
+	.xp-status-cell-right {
+		width: 84px;
+	}
+
+	.xp-browser {
+		top: 4px;
+		left: 4px;
+		right: auto;
+		bottom: auto;
+		width: calc(100vw - 8px);
+		height: calc(100dvh - var(--xp-taskbar-height) - 8px);
+	}
+
+	.xp-browser-toolbar {
+		gap: 3px;
+		padding: 2px;
+	}
+
+	.xp-browser-toolbar-button {
+		width: 28px;
+		height: 26px;
+	}
+
+	.xp-start-panel {
+		position: fixed;
+		left: 4px;
+		right: 4px;
+		bottom: calc(var(--xp-taskbar-height) + 3px);
+		width: auto;
+		max-height: calc(100dvh - var(--xp-taskbar-height) - 12px);
+		overflow: auto;
+	}
+
+	.xp-start-columns {
+		grid-template-columns: 1fr;
+	}
+
+	.xp-start-section + .xp-start-section {
+		border-inline-start: 0;
+		border-top: 1px solid #99c1f1;
+	}
+
+	.xp-quicklaunch {
+		display: none;
+	}
+
+	.xp-task-area {
+		padding: 0 3px;
+	}
+
+	.xp-task-button {
+		width: 100%;
+	}
+
+	.xp-mobile-desktop {
+		position: relative;
+		display: flex;
+		align-items: stretch;
+	}
+
+	.xp-mobile-desktop-toggle {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		padding: 0 7px;
+		border: 1px solid transparent;
+		color: #ffffff;
+		font: 11px/1 var(--xp-font-ui);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.xp-mobile-desktop-toggle::-webkit-details-marker {
+		display: none;
+	}
+
+	.xp-mobile-desktop-toggle:hover,
+	.xp-mobile-desktop-toggle:focus-visible {
+		border-color: rgba(255, 255, 255, 0.4);
+		background: rgba(255, 255, 255, 0.16);
+	}
+
+	.xp-mobile-desktop-panel {
+		position: fixed;
+		left: 4px;
+		right: 4px;
+		bottom: calc(var(--xp-taskbar-height) + 3px);
+		z-index: 40;
+		max-height: calc(100dvh - var(--xp-taskbar-height) - 12px);
+		padding: 10px;
+		overflow: auto;
+		border: 1px solid #ffffff;
+		background: rgba(15, 45, 90, 0.92);
+		box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+	}
+
+	.xp-mobile-desktop-panel .xp-desktop-icons {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 8px;
+		width: auto;
+		max-height: none;
+		overflow: visible;
+	}
+
+	.xp-mobile-desktop-panel .xp-desktop-icon-label {
+		max-width: none;
+		font-size: 10px;
+	}
+
+	.xp-mobile-desktop-title {
+		margin: 0 0 8px;
+		color: #ffffff;
+		font: 700 11px/1 var(--xp-font-ui);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+}
+
+@media (max-width: 30em) {
+	.xp-tray {
+		gap: 3px;
+		padding: 0 4px;
+	}
+
+	.xp-tray-icon {
+		display: none;
+	}
+
+	.xp-clock {
+		min-width: 54px;
+	}
+
+	.xp-task-button .xp-icon {
+		display: none;
+	}
+
+	.xp-mobile-desktop-toggle span {
+		display: none;
+	}
+}
+
+@media (pointer: coarse) {
+	.xp-resize-handle {
+		display: none;
+	}
+
+	.xp-start-button {
+		padding-inline: 12px;
+	}
+
+	.xp-quicklaunch-link {
+		width: 32px;
+		height: 32px;
+	}
+
+	.xp-task-button {
+		padding-inline: 8px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+	}
+}
+
+@media print {
+	body {
+		overflow: visible;
+		background: #ffffff;
+	}
+
+	.xp-wallpaper,
+	.xp-taskbar,
+	.xp-desktop-icons,
+	.xp-window-titlebar,
+	.xp-window-statusbar,
+	.xp-skip-link,
+	.xp-mobile-desktop {
+		display: none !important;
+	}
+
+	.xp-desktop {
+		display: block;
+		height: auto;
+		overflow: visible;
+	}
+
+	.xp-desktop-area {
+		display: block;
+		padding: 0;
+	}
+
+	.xp-window {
+		width: 100%;
+		max-height: none;
+		border: 0;
+		box-shadow: none;
+	}
+
+	.xp-window-body {
+		overflow: visible;
+		border: 0;
+	}
+}

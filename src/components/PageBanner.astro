@@ -1,0 +1,30 @@
+---
+interface Props {
+	eyebrow: string;
+	title: string;
+	lede?: string;
+	compact?: boolean;
+	tone?: 'default' | 'error';
+}
+
+const { compact = false, eyebrow, lede, title, tone = 'default' } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<header
+	class:list={[
+		'xp-page-banner',
+		{ 'has-aside': hasAside, 'is-compact': compact, 'is-error': tone === 'error' },
+	]}
+>
+	<div class="xp-page-banner-inner">
+		<div class="xp-page-banner-copy">
+			<p class="xp-page-eyebrow">{eyebrow}</p>
+			<h1>{title}</h1>
+			{lede && <p class="xp-page-lede">{lede}</p>}
+			<slot name="actions" />
+		</div>
+		<slot name="aside" />
+	</div>
+	<slot name="footer" />
+</header>

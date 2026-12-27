@@ -1,7 +1,16 @@
-<script src="https://utteranc.es/client.js"
-        repo="oliverkuchies/folio"
-        issue-term="pathname"
-        theme="preferred-color-scheme"
-        crossorigin="anonymous"
-        async>
+<script is:inline>
+	(() => {
+		const current = document.currentScript;
+		if (!current) return;
+
+		const script = document.createElement('script');
+		script.src = 'https://utteranc.es/client.js';
+		script.async = true;
+		script.crossOrigin = 'anonymous';
+		script.setAttribute('repo', 'oliverkuchies/folio');
+		script.setAttribute('issue-term', 'pathname');
+		script.setAttribute('theme', 'github-light');
+
+		current.parentNode?.insertBefore(script, current.nextSibling);
+	})();
 </script>

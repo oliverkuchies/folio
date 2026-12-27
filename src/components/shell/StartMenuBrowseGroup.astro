@@ -1,0 +1,50 @@
+---
+import type { BrowseItem, ShellIconName } from '../../data/shell';
+import ShellIcon from './ShellIcon.astro';
+
+interface Props {
+	label: string;
+	icon: ShellIconName;
+	countLabel: string;
+	items: readonly BrowseItem[];
+}
+
+const { label, icon, countLabel, items } = Astro.props;
+---
+
+<details class="xp-start-browse-group">
+	<summary class="xp-start-browse-group-summary">
+		<ShellIcon name={icon} size="16px" />
+		<span class="xp-start-browse-group-text">
+			<span class="xp-start-browse-group-label">{label}</span>
+			<small>{items.length} {countLabel}</small>
+		</span>
+		<span class="xp-start-browse-group-arrow" aria-hidden="true">▸</span>
+	</summary>
+
+	<div class="xp-start-browse-group-submenu" role="group" aria-label={`${label} programs`}>
+		<p class="xp-start-browse-group-heading">{label}</p>
+
+		<ul class="xp-start-browse-list">
+			{
+				items.map((item) => (
+					<li>
+						<a
+							class="xp-start-browse-link"
+							href={item.href}
+							data-xp-browse
+							data-xp-browse-title={item.title}
+							title={item.title}
+						>
+							<ShellIcon name={icon} size="16px" />
+							<span class="xp-start-browse-link-text">
+								<span class="xp-start-browse-link-title">{item.title}</span>
+								{item.meta && <small>{item.meta}</small>}
+							</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</details>

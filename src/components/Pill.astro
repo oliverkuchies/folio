@@ -2,19 +2,30 @@
 
 <style>
 	.pill {
-		display: flex;
-		padding: 0.5rem 1rem;
-		gap: 0.5rem;
-		color: var(--accent-text-over);
-		border: 1px solid var(--accent-regular);
-		background-color: var(--accent-regular);
-		border-radius: 999rem;
-		font-size: var(--text-md);
-		line-height: 1.35;
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 3px 8px;
+		border: 1px solid #ffffff;
+		border-right-color: #716f64;
+		border-bottom-color: #716f64;
+		background: var(--xp-button);
+		box-shadow: inset -1px -1px #aca899;
+		color: #000000;
+		font: 11px/1.4 var(--xp-font-ui);
 		white-space: nowrap;
-		a {
-			text-decoration: none;
-			color: var(--accent-text-over);
-		}
+	}
+
+	.pill:hover {
+		background: linear-gradient(180deg, #ffffff, #e3dfd1);
+	}
+
+	.pill :global(a) {
+		color: #000000;
+		text-decoration: none;
+	}
+
+	.pill :global(a:hover) {
+		text-decoration: underline;
 	}
 </style>

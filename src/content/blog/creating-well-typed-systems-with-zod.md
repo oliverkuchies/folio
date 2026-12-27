@@ -4,11 +4,6 @@ publishDate: 2025-09-06 14:24:00
 image: /assets/og/creating-well-typed-systems-with-zod.png
 description: | 
   Typescript offers endless opportunities to build typesafe systems for the web. Zod makes it 10x better.
-tags:
-  - Typescript
-  - Zod
-  - Front End Development
-  - Back End Development
 ---
 
 ## What is Zod?

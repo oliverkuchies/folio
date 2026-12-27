@@ -1,0 +1,19 @@
+---
+import { desktopShortcuts } from '../../data/shell';
+import DesktopIcon from './DesktopIcon.astro';
+
+interface Props {
+	pathname: string;
+	compact?: boolean;
+}
+
+const { pathname, compact = false } = Astro.props;
+---
+
+<ul
+	class:list={['xp-desktop-icons', { 'is-compact': compact }]}
+	aria-label="Desktop shortcuts"
+	data-desktop-icons
+>
+	{desktopShortcuts.map((link) => <DesktopIcon link={link} pathname={pathname} />)}
+</ul>

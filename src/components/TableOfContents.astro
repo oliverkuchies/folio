@@ -6,59 +6,46 @@ const { headings } = Astro.props;
 ---
 
 <script>
-    const scrollTo = (id: string) => {
-        const element = document.querySelector(id);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
+	const scrollTo = (id: string) => {
+		const element = document.querySelector(id);
+		if (!element) return;
 
-    const handleClick = (event: Event, slug: string) => {
-        event.preventDefault();
-        scrollTo(`#${slug}`);
-    };
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		element.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+	};
 
-    const addEventListeners = () => {
-        const links = document.querySelectorAll('.toc-link');
-        links.forEach((link) => {
-            link.addEventListener('click', (event) => {
-                const href = (event.currentTarget as HTMLAnchorElement).getAttribute('href');
-                if (href && href.startsWith('#')) {
-                    handleClick(event, href.substring(1));
-                }
-            });
-        });
-    };
+	const addEventListeners = () => {
+		document.querySelectorAll<HTMLAnchorElement>('.toc-link').forEach((link) => {
+			if (link.dataset.enhanced === 'true') return;
+			link.dataset.enhanced = 'true';
 
-    window.addEventListener('DOMContentLoaded', addEventListeners);
+			link.addEventListener('click', (event) => {
+				const href = link.getAttribute('href');
+				if (!href?.startsWith('#')) return;
+				event.preventDefault();
+				scrollTo(href);
+			});
+		});
+	};
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', addEventListeners, { once: true });
+	} else {
+		addEventListeners();
+	}
+
+	document.addEventListener('astro:page-load', addEventListeners);
 </script>
 
 {headings.length > 0 && (
-    <nav aria-label="Table of contents" class="stack gap-2" style="margin-bottom: 2rem;">
+    <nav aria-label="Table of contents" class="stack gap-2">
         <h2>Table of Contents</h2>
         <ul class="stack gap-1 table-of-contents">
             {headings.map((heading) => (
-                <li style={`margin-left: ${(heading.depth - 2) * 1.5}rem;`}>
+                <li style={`--toc-depth: ${heading.depth - 2};`}>
                     <a class="toc-link" href={`#${heading.slug}`}>{heading.text}</a>
                 </li>
             ))}
-        </ol>
+        </ul>
     </nav>
 )}
-
-<style>
-ul.table-of-contents {
-	border-radius: 5px;
-	list-style-type: disc;
-	padding-left: 1.5rem;
-
-	li {
-		padding: 5px;
-		color: white;
-
-		a {
-			color: white;
-		}
-	}
-}
-</style>

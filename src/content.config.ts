@@ -1,5 +1,6 @@
 import { glob } from 'astro/loaders';
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 
 export const collections = {
 	work: defineCollection({
@@ -7,9 +8,9 @@ export const collections = {
 		loader: glob({ base: './src/content/work', pattern: '**/*.{md,mdx}', }),
 		schema: z.object({
 			title: z.string(),
+			organisation: z.string(),
 			description: z.string(),
 			publishDate: z.coerce.date(),
-			tags: z.array(z.string()),
 			image: z.string().optional(),
 			img_alt: z.string().optional(),
 		}),
@@ -18,9 +19,9 @@ export const collections = {
 		loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}', }),
 		schema: z.object({
 			title: z.string(),
+			organisation: z.string().optional(),
 			description: z.string(),
 			publishDate: z.coerce.date(),
-			tags: z.array(z.string()),
 			image: z.string().optional(),
 			img_alt: z.string().optional(),
 		}),

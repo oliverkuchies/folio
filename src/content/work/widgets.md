@@ -1,18 +1,11 @@
 ---
 title: Widgets
+organisation: Nosto
 publishDate: 2025-03-02 00:00:00
 image: /assets/stock-1.jpg
 img_alt: Iridescent ripples of a bright blue and pink liquid
 description: |
   I lead the development of a template framework for our widgets which face millions.
-tags:
-  - Front End Development
-  - Back End Development
-  - Pipelines
-  - NestJS
-  - Docker
-  - AWS ECS
-  - Typescript
 ---
 
 In all honestly, this has been the largest project i've ever worked on.

@@ -111,7 +111,7 @@ const isCurrentPage = (href: string) => {
 			};
 
 			// Toggle menu visibility when the menu button is clicked.
-			btn.addEventListener('click', () => setExpanded(menu.hidden));
+			btn.addEventListener('click', () => setExpanded(menu.hidden === true));
 
 			// Hide menu button for large screens.
 			const handleViewports = (e: MediaQueryList | MediaQueryListEvent) => {
@@ -225,6 +225,7 @@ const isCurrentPage = (href: string) => {
 		background-color: var(--gray-999);
 		border-radius: 0 0 0.75rem 0.75rem;
 		box-shadow: var(--shadow-lg);
+		display: none;
 	}
 
 	.socials {
@@ -320,6 +321,7 @@ const isCurrentPage = (href: string) => {
 			padding: 0;
 			background-color: transparent;
 			box-shadow: none;
+			display: flex;
 		}
 
 		.socials {
