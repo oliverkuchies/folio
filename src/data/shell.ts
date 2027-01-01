@@ -56,7 +56,7 @@ export interface BrowseGroups {
 export const site = {
 	name: 'Oliver Kucharzewski',
 	email: 'oliver@olidev.com.au',
-	avatar: '/assets/oliver.jpg',
+	avatar: '/assets/oliver.png',
 } as const;
 
 /** Canonical link objects, reused by both the desktop and the Start menu. */
